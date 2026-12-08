@@ -1559,10 +1559,10 @@ textarea:focus-visible {
 }
 
 .kem-dual-card--tutor {
-  background: rgba(15, 23, 42, 0.56);
-  backdrop-filter: blur(16px);
+  background: rgba(11, 20, 48, 0.86);
   color: var(--kem-paper);
   border: 1.5px solid rgba(245, 158, 11, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .kem-dual-card:hover {

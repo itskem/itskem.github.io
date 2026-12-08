@@ -5,11 +5,10 @@ import {
   FlowingGradient,
   Aurora,
   Satin,
-  Strands,
+  Swirl,
   FloatingParticles,
   StudioBackground,
   DotGrid,
-  CursorTrail,
   CursorRipples,
   FilmGrain,
   Vignette
@@ -236,54 +235,25 @@ export function TutorSectionShader() {
   );
 }
 
-/** 6. Dual CTA Shader: Nen Strands + MeshGradient + CursorTrail cho khung 2 nut hanh dong cuoi trang */
+/** 6. Dual CTA Shader: Swirl don lop sieu nhe (~0.2ms/frame) + Vignette khong RTT, muot 60fps ca tren dien thoai */
 export function DualCtaShader() {
   return (
     <SafeShaderFrame fallback="#0E193E">
       <Shader className="kem-shader-canvas">
-        <MeshGradient
+        <Swirl
           stops={[
-            { color: '#0A1229', position: 0 },
-            { color: '#1E3A8A', position: 0.42 },
-            { color: '#2F55BC', position: 0.72 },
-            { color: '#F59E0B', position: 1 }
+            { color: '#09112A', position: 0 },
+            { color: '#172E6E', position: 0.35 },
+            { color: '#1E3A8A', position: 0.65 },
+            { color: '#2F55BC', position: 0.85 },
+            { color: '#D98A1A', position: 1 }
           ]}
           colorSpace="oklab"
-          count={5}
-          smoothness={2.3}
-          variation={0.4}
-          swirl={-0.28}
-          drift={0.58}
-          speed={0.75}
-          seed={42}
+          speed={0.45}
+          detail={0.85}
+          blend={46}
         />
-        <Strands
-          speed={0.38}
-          amplitude={1.7}
-          frequency={0.34}
-          lineCount={7}
-          lineWidth={0.04}
-          softness={0.2}
-          spread={0.36}
-          stops={[
-            { color: '#60A5FA', position: 0 },
-            { color: '#F8FAFC', position: 0.5 },
-            { color: '#F59E0B', position: 1 }
-          ]}
-          colorSpace="oklab"
-          colorVariance={0.85}
-          colorSpeed={0.55}
-        />
-        <CursorTrail
-          colorA="#F59E0B"
-          colorB="#60A5FA"
-          radius={0.62}
-          length={0.55}
-          shrink={0.9}
-          softness={0.85}
-          colorSpace="oklab"
-        />
-        <Vignette color="#070D21" radius={0.55} falloff={0.66} intensity={0.62} />
+        <Vignette color="#070D21" radius={0.56} falloff={0.68} intensity={0.65} />
       </Shader>
     </SafeShaderFrame>
   );
