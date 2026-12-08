@@ -408,6 +408,16 @@ textarea:focus-visible {
   display: grid;
   place-items: center;
   border: 1.5px solid rgba(245, 158, 11, 0.65);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.kem-nav-avatar img,
+.kem-profile-avatar-lg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .kem-nav-user-name {
@@ -2167,6 +2177,74 @@ textarea:focus-visible {
   place-items: center;
   border: 2px solid var(--kem-amber);
   flex-shrink: 0;
+  overflow: hidden;
+}
+
+.kem-avatar-upload-box {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--kem-paper);
+  border: 1px solid var(--kem-border);
+}
+
+.kem-avatar-upload-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kem-avatar-upload-controls strong {
+  font-size: 0.94rem;
+}
+
+.kem-avatar-upload-controls span {
+  font-size: 0.8rem;
+  color: var(--kem-ink-muted);
+}
+
+.kem-avatar-btn-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.kem-tutor-name-policy {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #EFF4FF;
+  border: 1px solid rgba(30, 58, 138, 0.2);
+  color: var(--kem-navy);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.kem-tutor-name-policy svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.kem-name-history {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--kem-border);
+}
+
+.kem-name-history h4 {
+  margin: 0 0 12px;
+  font-size: 0.96rem;
+}
+
+.kem-admin-verify-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .kem-profile-role-badge {

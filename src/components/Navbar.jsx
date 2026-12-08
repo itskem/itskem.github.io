@@ -203,7 +203,13 @@ export default function Navbar({
                 aria-expanded={userMenuOpen}
                 onClick={() => setUserMenuOpen((v) => !v)}
               >
-                <span className="kem-nav-avatar">{initials}</span>
+                <span className="kem-nav-avatar">
+                  {user.avatar_url ? (
+                    <img src={user.avatar_url} alt={user.full_name} />
+                  ) : (
+                    initials
+                  )}
+                </span>
                 <span className="kem-nav-user-name">{user.full_name}</span>
                 <CaretDown size={15} weight="bold" className="kem-nav-user-caret" />
               </button>

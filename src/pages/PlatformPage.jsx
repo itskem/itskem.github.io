@@ -112,6 +112,7 @@ export default function PlatformPage({ user, navigate, initialTab = '' }) {
   const [bookings, setBookings] = useState([]);
   const [messages, setMessages] = useState([]);
   const [applications, setApplications] = useState([]);
+  const [nameChangeRequests, setNameChangeRequests] = useState([]);
   const [reports, setReports] = useState([]);
   const [toast, setToast] = useState('');
 
@@ -176,11 +177,15 @@ export default function PlatformPage({ user, navigate, initialTab = '' }) {
     const loadData = async () => {
       if (!supabase) return;
 
-      const [bRes, mRes, aRes, rRes] = await Promise.all([
+      const [bRes, mRes, aRes, rRes, nRes] = await Promise.all([
         supabase.from('bookings').select('*').order('created_at', { ascending: false }),
         supabase.from('messages').select('*').order('created_at', { ascending: true }),
         supabase.from('tutor_applications').select('*').order('created_at', { ascending: false }),
-        supabase.from('reports').select('*').order('created_at', { ascending: false })
+        supabase.from('reports').select('*').order('created_at', { ascending: false }),
+        supabase
+          .from('profile_change_requests')
+          .select('*')
+          .order('created_at', { ascending: false })
       ]);
 
       if (!active) return;
@@ -188,6 +193,7 @@ export default function PlatformPage({ user, navigate, initialTab = '' }) {
       if (mRes.data) setMessages(mRes.data);
       if (aRes.data) setApplications(aRes.data);
       if (rRes.data) setReports(rRes.data);
+      if (nRes.data) setNameChangeRequests(nRes.data);
     };
 
     loadData();
@@ -460,6 +466,45 @@ export default function PlatformPage({ user, navigate, initialTab = '' }) {
     }
   };
 
+  // Admin duyet / tu choi yeu cau doi ho ten Nguoi huong dan
+  const handleAdminNameChange = async (req, nextStatus) => {
+    if (!supabase) return;
+
+    if (nextStatus === 'approved') {
+      const { error: pErr } = await supabase
+        .from('profiles')
+        .update({ full_name: req.requested_name })
+        .eq('id', req.user_id);
+
+      if (pErr) {
+        showToast(`Không thể cập nhật họ tên: ${pErr.message}`);
+        return;
+      }
+    }
+
+    const { data, error } = await supabase
+      .from('profile_change_requests')
+      .update({
+        status: nextStatus,
+        admin_note:
+          nextStatus === 'approved'
+            ? 'Đã đối chiếu lý lịch và cập nhật họ tên chính thức'
+            : 'Từ chối: họ tên mới chưa khớp thông tin xác minh'
+      })
+      .eq('id', req.id)
+      .select()
+      .single();
+
+    if (!error && data) {
+      setNameChangeRequests((prev) => prev.map((n) => (n.id === req.id ? data : n)));
+      showToast(
+        nextStatus === 'approved'
+          ? `Đã duyệt đổi tên sang "${req.requested_name}".`
+          : 'Đã từ chối yêu cầu đổi họ tên.'
+      );
+    }
+  };
+
   // Admin xu ly bao cao / hoan tien
   const handleAdminReport = async (rep, resolution) => {
     if (!supabase) return;
@@ -583,7 +628,10 @@ export default function PlatformPage({ user, navigate, initialTab = '' }) {
                   className={activeTab === 'admin-verify' ? 'is-active' : ''}
                   onClick={() => setActiveTab('admin-verify')}
                 >
-                  Duyệt xác minh ({applications.filter((a) => a.status === 'pending').length})
+                  Duyệt xác minh (
+                  {applications.filter((a) => a.status === 'pending').length +
+                    nameChangeRequests.filter((n) => n.status === 'pending').length}
+                  )
                 </button>
                 <button
                   type="button"
@@ -1309,54 +1357,101 @@ export default function PlatformPage({ user, navigate, initialTab = '' }) {
             ADMIN - DUYET XAC MINH / BAO CAO & HOAN TIEN / GIAO DICH
             ============================================================ */}
         {role === 'admin' && activeTab === 'admin-verify' && (
-          <section className="kem-panel-card">
-            <h3>Hàng chờ xác minh Người hướng dẫn ({applications.length})</h3>
-            {applications.length === 0 ? (
-              <p className="kem-panel-sub">Hiện chưa có hồ sơ xác minh nào từ người hướng dẫn.</p>
-            ) : (
-              <div className="kem-admin-list">
-                {applications.map((a) => (
-                  <div key={a.id} className="kem-admin-row">
-                    <div>
-                      <strong>
-                        {a.full_name} ({a.email})
-                      </strong>
-                      <p>
-                        Môn: <strong>{a.subject}</strong> · Ngành: {a.major} · {a.campus}
-                      </p>
-                      <p>
-                        Điểm môn: <strong>{a.course_score}</strong> · GPA: <strong>{a.gpa}</strong>{' '}
-                        · Minh chứng: {a.proof_note}
-                      </p>
+          <section className="kem-admin-verify-stack">
+            <div className="kem-panel-card">
+              <h3>Hàng chờ xác minh điểm học phần ({applications.length})</h3>
+              {applications.length === 0 ? (
+                <p className="kem-panel-sub">Hiện chưa có hồ sơ xác minh nào từ người hướng dẫn.</p>
+              ) : (
+                <div className="kem-admin-list">
+                  {applications.map((a) => (
+                    <div key={a.id} className="kem-admin-row">
+                      <div>
+                        <strong>
+                          {a.full_name} ({a.email})
+                        </strong>
+                        <p>
+                          Môn: <strong>{a.subject}</strong> · Ngành: {a.major} · {a.campus}
+                        </p>
+                        <p>
+                          Điểm môn: <strong>{a.course_score}</strong> · GPA: <strong>{a.gpa}</strong>{' '}
+                          · Minh chứng: {a.proof_note}
+                        </p>
+                      </div>
+                      <div className="kem-admin-actions">
+                        {a.status === 'pending' ? (
+                          <>
+                            <button
+                              type="button"
+                              className="kem-btn kem-btn--sm kem-btn--navy"
+                              onClick={() => handleAdminApplication(a.id, 'approved')}
+                            >
+                              Duyệt xác minh
+                            </button>
+                            <button
+                              type="button"
+                              className="kem-btn kem-btn--sm kem-btn--danger-ghost"
+                              onClick={() => handleAdminApplication(a.id, 'rejected')}
+                            >
+                              Từ chối
+                            </button>
+                          </>
+                        ) : (
+                          <span className={`kem-booking-status kem-booking-status--${a.status}`}>
+                            {a.status === 'approved' ? 'Đã duyệt' : 'Đã từ chối'}
+                          </span>
+                        )}
+                      </div>
                     </div>
-                    <div className="kem-admin-actions">
-                      {a.status === 'pending' ? (
-                        <>
-                          <button
-                            type="button"
-                            className="kem-btn kem-btn--sm kem-btn--navy"
-                            onClick={() => handleAdminApplication(a.id, 'approved')}
-                          >
-                            Duyệt xác minh
-                          </button>
-                          <button
-                            type="button"
-                            className="kem-btn kem-btn--sm kem-btn--danger-ghost"
-                            onClick={() => handleAdminApplication(a.id, 'rejected')}
-                          >
-                            Từ chối
-                          </button>
-                        </>
-                      ) : (
-                        <span className={`kem-booking-status kem-booking-status--${a.status}`}>
-                          {a.status === 'approved' ? 'Đã duyệt' : 'Đã từ chối'}
-                        </span>
-                      )}
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="kem-panel-card">
+              <h3>Kiểm duyệt đổi họ tên Người hướng dẫn ({nameChangeRequests.length})</h3>
+              {nameChangeRequests.length === 0 ? (
+                <p className="kem-panel-sub">Chưa có yêu cầu đổi họ tên nào từ người hướng dẫn.</p>
+              ) : (
+                <div className="kem-admin-list">
+                  {nameChangeRequests.map((req) => (
+                    <div key={req.id} className="kem-admin-row">
+                      <div>
+                        <strong>
+                          {req.current_name} → {req.requested_name}
+                        </strong>
+                        <p>Email: {req.email}</p>
+                        <p>Lý do: {req.reason || 'Không ghi chú'}</p>
+                      </div>
+                      <div className="kem-admin-actions">
+                        {req.status === 'pending' ? (
+                          <>
+                            <button
+                              type="button"
+                              className="kem-btn kem-btn--sm kem-btn--navy"
+                              onClick={() => handleAdminNameChange(req, 'approved')}
+                            >
+                              Duyệt & cập nhật tên
+                            </button>
+                            <button
+                              type="button"
+                              className="kem-btn kem-btn--sm kem-btn--danger-ghost"
+                              onClick={() => handleAdminNameChange(req, 'rejected')}
+                            >
+                              Từ chối
+                            </button>
+                          </>
+                        ) : (
+                          <span className={`kem-booking-status kem-booking-status--${req.status}`}>
+                            {req.status === 'approved' ? 'Đã duyệt' : 'Đã từ chối'}
+                          </span>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                ))}
-              </div>
-            )}
+                  ))}
+                </div>
+              )}
+            </div>
           </section>
         )}
 

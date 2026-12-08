@@ -48,7 +48,9 @@ export default function ProfilePage({ user, navigate, onLogout }) {
     <main className="kem-profile-page">
       <div className="kem-profile-card">
         <div className="kem-profile-header">
-          <div className="kem-profile-avatar-lg">{initials}</div>
+          <div className="kem-profile-avatar-lg">
+            {user.avatar_url ? <img src={user.avatar_url} alt={user.full_name} /> : initials}
+          </div>
           <div>
             <span className="kem-profile-role-badge">
               {user.role === 'admin' ? (
