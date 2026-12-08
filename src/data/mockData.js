@@ -1,38 +1,149 @@
 /**
- * DU LIEU MINH HOA CHO NEN TANG KEM (UFM)
- * Ghi chu liem chinh: Tat ca ho so nguoi huong dan, diem so va lich mau duoi day la du lieu minh hoa
- * phuc vu cho ban demo nen tang, khong phai so lieu khao sat hay giao dich that.
+ * DU LIEU DANH MUC UFM CHINH THUC (Doi chieu tu cong dao tao https://uis.ufm.edu.vn/ khoa 22D - 26D)
+ * Ghi chu liem chinh: Danh muc Nganh, Chuyen nganh, Hoc phan va Co so tham chieu tu UIS UFM;
+ * rieng ho so nguoi huong dan, diem so va lich mau ben duoi la du lieu minh hoa cho ban demo.
  */
 
 export const MAJORS = [
   'Tài chính - Ngân hàng',
-  'Kế toán - Kiểm toán',
-  'Quản trị kinh doanh',
   'Marketing',
+  'Quản trị kinh doanh',
   'Kinh doanh quốc tế',
+  'Kế toán',
+  'Kiểm toán',
+  'Công nghệ tài chính',
+  'Bất động sản',
+  'Kinh tế',
+  'Quản lý kinh tế',
+  'Kinh tế chính trị',
+  'Luật Kinh tế',
+  'Toán kinh tế',
   'Hệ thống thông tin quản lý',
   'Khoa học dữ liệu',
-  'Luật kinh tế',
-  'Ngôn ngữ Anh'
+  'Trí tuệ nhân tạo',
+  'Ngôn ngữ Anh',
+  'Quản trị dịch vụ du lịch và lữ hành',
+  'Quản trị khách sạn',
+  'Quản trị Nhà hàng và dịch vụ ăn uống'
 ];
 
 export const SPECIALIZATIONS = {
-  'Tài chính - Ngân hàng': ['Tài chính doanh nghiệp', 'Ngân hàng thương mại', 'Đầu tư tài chính'],
-  'Kế toán - Kiểm toán': ['Kế toán doanh nghiệp', 'Kiểm toán độc lập', 'Kế toán quản trị'],
-  'Quản trị kinh doanh': ['Quản trị kinh doanh tổng hợp', 'Quản trị nhân sự', 'Quản trị dự án'],
-  Marketing: ['Quản trị thương hiệu', 'Truyền thông Marketing', 'Digital Marketing'],
-  'Kinh doanh quốc tế': ['Xuất nhập khẩu - Logistics', 'Thương mại quốc tế'],
-  'Hệ thống thông tin quản lý': ['Phân tích dữ liệu kinh doanh', 'Hệ thống ERP'],
-  'Khoa học dữ liệu': ['Phân tích định lượng', 'Học máy ứng dụng'],
-  'Luật kinh tế': ['Pháp luật doanh nghiệp', 'Pháp luật thương mại'],
-  'Ngôn ngữ Anh': ['Tiếng Anh thương mại', 'Biên phiên dịch kinh tế']
+  'Tài chính - Ngân hàng': [
+    'Tài chính doanh nghiệp',
+    'Ngân hàng',
+    'Thẩm định giá',
+    'Thuế',
+    'Tài chính công',
+    'Hải quan - Xuất nhập khẩu',
+    'Tài chính (Chương trình Tài năng)',
+    'Tài chính bảo hiểm và đầu tư'
+  ],
+  Marketing: ['Quản trị Marketing', 'Truyền thông Marketing', 'Quản trị thương hiệu'],
+  'Quản trị kinh doanh': [
+    'Quản trị kinh doanh tổng hợp',
+    'Quản trị bán hàng',
+    'Quản trị khởi nghiệp',
+    'Quản trị dự án'
+  ],
+  'Kinh doanh quốc tế': [
+    'Quản trị kinh doanh quốc tế',
+    'Thương mại quốc tế',
+    'Logistics và Quản trị chuỗi cung ứng toàn cầu'
+  ],
+  'Kế toán': ['Kế toán doanh nghiệp', 'Kiểm toán'],
+  'Kiểm toán': ['Kiểm toán'],
+  'Công nghệ tài chính': ['Công nghệ tài chính'],
+  'Bất động sản': ['Kinh doanh bất động sản'],
+  'Kinh tế': ['Kinh tế'],
+  'Quản lý kinh tế': ['Quản lý kinh tế'],
+  'Kinh tế chính trị': ['Kinh tế chính trị quốc tế', 'Kinh tế chính trị tài chính'],
+  'Luật Kinh tế': ['Luật đầu tư và kinh doanh'],
+  'Toán kinh tế': ['Tài chính định lượng'],
+  'Hệ thống thông tin quản lý': ['Tin học quản lý', 'Hệ thống thông tin kế toán'],
+  'Khoa học dữ liệu': ['Khoa học dữ liệu'],
+  'Trí tuệ nhân tạo': [
+    'Trí tuệ nhân tạo trong Marketing số',
+    'Trí tuệ nhân tạo trong phân tích kinh doanh và tài chính'
+  ],
+  'Ngôn ngữ Anh': ['Tiếng Anh kinh doanh'],
+  'Quản trị dịch vụ du lịch và lữ hành': ['Quản trị lữ hành'],
+  'Quản trị khách sạn': ['Quản trị khách sạn'],
+  'Quản trị Nhà hàng và dịch vụ ăn uống': ['Quản trị Nhà hàng']
 };
 
+/**
+ * Danh muc hoc phan chinh thuc UFM chia theo khoi kien thuc tren UIS
+ */
+export const UFM_SUBJECT_GROUPS = [
+  {
+    group: 'Khối kiến thức Đại cương',
+    subjects: [
+      'Triết học Mác - Lênin',
+      'Kinh tế chính trị Mác - Lênin',
+      'Chủ nghĩa xã hội khoa học',
+      'Tư tưởng Hồ Chí Minh',
+      'Lịch sử Đảng Cộng sản Việt Nam',
+      'Pháp luật đại cương',
+      'Toán kinh tế',
+      'Toán cao cấp',
+      'Giải tích',
+      'Đại số tuyến tính',
+      'Năng lực số / Tin học ứng dụng',
+      'Tiếng Anh trong kinh doanh',
+      'Tiếng Anh trong kinh doanh nâng cao'
+    ]
+  },
+  {
+    group: 'Khối Cơ sở ngành (Kinh tế - Quản trị - Tài chính - Marketing)',
+    subjects: [
+      'Kinh tế học vi mô',
+      'Kinh tế học vĩ mô',
+      'Nguyên lý kế toán',
+      'Quản trị học',
+      'Nguyên lý Marketing',
+      'Tài chính - Tiền tệ',
+      'Tài chính doanh nghiệp',
+      'Thuế',
+      'Luật kinh doanh',
+      'Kinh tế lượng',
+      'Lý thuyết xác suất và thống kê ứng dụng',
+      'Khởi nghiệp và đổi mới sáng tạo',
+      'Phát triển bền vững',
+      'Trí tuệ nhân tạo trong kinh doanh',
+      'Nền tảng lập trình Python',
+      'Phân tích dữ liệu với Python'
+    ]
+  },
+  {
+    group: 'Khối Ngành & Chuyên ngành tiêu biểu',
+    subjects: [
+      'Hành vi khách hàng',
+      'Nghiên cứu marketing',
+      'Quản trị marketing',
+      'Quản trị thương hiệu',
+      'Marketing kỹ thuật số',
+      'Truyền thông marketing tích hợp',
+      'Phân tích dữ liệu kinh doanh',
+      'Quản trị nguồn nhân lực',
+      'Kinh tế quốc tế',
+      'Tài chính công',
+      'Thẩm định và quản lý dự án đầu tư',
+      'Kinh doanh bất động sản',
+      'Thẩm định giá bất động sản',
+      'Kế toán tài chính',
+      'Quản trị kênh phân phối'
+    ]
+  }
+];
+
+export const ALL_UFM_SUBJECTS = UFM_SUBJECT_GROUPS.flatMap((g) => g.subjects);
+
 export const CAMPUSES = [
-  'Cơ sở Tân Thuận',
-  'Cơ sở Long Trường',
-  'Cơ sở Nguyễn Kiệm',
-  'Cơ sở khác'
+  'Cơ sở Tân Thuận (27 Tân Mỹ)',
+  'Cơ sở Long Trường (306 Võ Văn Hát)',
+  'Trụ sở chính Nguyễn Kiệm (778 Nguyễn Kiệm)',
+  'Cơ sở Nguyễn Trọng Tuyển (306 & 343/4)',
+  'Cơ sở khác / Phân hiệu'
 ];
 
 export const FORMATS = [
@@ -77,16 +188,16 @@ export const DEMO_TUTORS = [
     year: 'Sinh viên năm 4 UFM',
     major: 'Tài chính - Ngân hàng',
     specialization: 'Tài chính doanh nghiệp',
-    subjects: ['Tài chính doanh nghiệp', 'Nguyên lý kế toán', 'Kinh tế vi mô'],
+    subjects: ['Tài chính doanh nghiệp', 'Tài chính - Tiền tệ', 'Kinh tế học vi mô'],
     verifiedScores: {
       'Tài chính doanh nghiệp': 9.4,
-      'Nguyên lý kế toán': 9.1,
-      'Kinh tế vi mô': 8.9
+      'Tài chính - Tiền tệ': 9.1,
+      'Kinh tế học vi mô': 8.9
     },
     gpa: 3.74,
     tier: 'Bậc Chuyên sâu',
     commission: 8,
-    campus: 'Cơ sở Tân Thuận',
+    campus: 'Cơ sở Tân Thuận (27 Tân Mỹ)',
     offlineSpot: 'Khu tự học cơ sở Tân Thuận',
     formats: ['Ôn nhóm nhỏ (tối đa 8 người)', 'Kèm 1-2', 'Kèm 1-1'],
     modes: ['Online', 'Offline'],
@@ -112,18 +223,18 @@ export const DEMO_TUTORS = [
     id: 'tutor-2',
     name: 'Trần Ngọc Thảo Vy',
     year: 'Sinh viên năm 3 UFM',
-    major: 'Kế toán - Kiểm toán',
+    major: 'Kế toán',
     specialization: 'Kế toán doanh nghiệp',
-    subjects: ['Nguyên lý kế toán', 'Kế toán tài chính 1', 'Thuế'],
+    subjects: ['Nguyên lý kế toán', 'Kế toán tài chính', 'Thuế'],
     verifiedScores: {
       'Nguyên lý kế toán': 9.5,
-      'Kế toán tài chính 1': 9.0,
+      'Kế toán tài chính': 9.0,
       Thuế: 8.8
     },
     gpa: 3.68,
     tier: 'Bậc Chuyên sâu',
     commission: 8,
-    campus: 'Cơ sở Tân Thuận',
+    campus: 'Cơ sở Tân Thuận (27 Tân Mỹ)',
     offlineSpot: 'Khu tự học cơ sở Tân Thuận',
     formats: ['Ôn nhóm nhỏ (tối đa 8 người)', 'Kèm 1-2', 'Kèm 1-1'],
     modes: ['Online', 'Offline'],
@@ -149,18 +260,18 @@ export const DEMO_TUTORS = [
     id: 'tutor-3',
     name: 'Lê Hoàng Gia Bảo',
     year: 'Sinh viên năm 4 UFM',
-    major: 'Khoa học dữ liệu',
-    specialization: 'Phân tích định lượng',
-    subjects: ['Xác suất thống kê', 'Toán cao cấp', 'Kinh tế lượng'],
+    major: 'Toán kinh tế',
+    specialization: 'Tài chính định lượng',
+    subjects: ['Lý thuyết xác suất và thống kê ứng dụng', 'Toán kinh tế', 'Kinh tế lượng'],
     verifiedScores: {
-      'Xác suất thống kê': 9.3,
-      'Toán cao cấp': 9.2,
+      'Lý thuyết xác suất và thống kê ứng dụng': 9.3,
+      'Toán kinh tế': 9.2,
       'Kinh tế lượng': 8.9
     },
     gpa: 3.62,
     tier: 'Bậc Chuyên sâu',
     commission: 8,
-    campus: 'Cơ sở Long Trường',
+    campus: 'Cơ sở Long Trường (306 Võ Văn Hát)',
     offlineSpot: 'Khu tự học cơ sở Long Trường',
     formats: ['Ôn nhóm nhỏ (tối đa 8 người)', 'Kèm 1-2', 'Kèm 1-1'],
     modes: ['Online', 'Offline'],
@@ -174,7 +285,7 @@ export const DEMO_TUTORS = [
     sessionsCompleted: 41,
     bio: 'Chuyên gỡ rối các môn định lượng: biết cách nhận diện dạng bài kiểm định giả thuyết, bấm máy tính nhanh và đọc kết quả hồi quy.',
     highlights: [
-      'Điểm 9,3 Xác suất thống kê & 9,2 Toán cao cấp (đã xác minh)',
+      'Điểm 9,3 Xác suất thống kê & 9,2 Toán kinh tế (đã xác minh)',
       'Sơ đồ chọn công thức trong 30 giây cho người mất gốc',
       'Nhận kèm online lẫn offline tại khu tự học Long Trường'
     ],
@@ -188,16 +299,17 @@ export const DEMO_TUTORS = [
     year: 'Sinh viên năm 3 UFM',
     major: 'Marketing',
     specialization: 'Quản trị thương hiệu',
-    subjects: ['Marketing căn bản', 'Hành vi khách hàng', 'Nghiên cứu Marketing'],
+    subjects: ['Nguyên lý Marketing', 'Hành vi khách hàng', 'Nghiên cứu marketing', 'Quản trị thương hiệu'],
     verifiedScores: {
-      'Marketing căn bản': 9.0,
+      'Nguyên lý Marketing': 9.0,
       'Hành vi khách hàng': 8.7,
-      'Nghiên cứu Marketing': 8.9
+      'Nghiên cứu marketing': 8.9,
+      'Quản trị thương hiệu': 9.1
     },
     gpa: 3.51,
     tier: 'Bậc Nổi bật',
     commission: 12,
-    campus: 'Cơ sở Tân Thuận',
+    campus: 'Cơ sở Tân Thuận (27 Tân Mỹ)',
     offlineSpot: 'Khu tự học cơ sở Tân Thuận',
     formats: ['Ôn nhóm nhỏ (tối đa 8 người)', 'Kèm 1-2'],
     modes: ['Online', 'Offline'],
@@ -211,7 +323,7 @@ export const DEMO_TUTORS = [
     sessionsCompleted: 19,
     bio: 'Hệ thống hóa khung lý thuyết Marketing theo case study thực tế, hướng dẫn cách trình bày câu hỏi tình huống logic, không học vẹt.',
     highlights: [
-      'Điểm 9,0 Marketing căn bản (đã xác minh)',
+      'Điểm 9,0 Nguyên lý Marketing (đã xác minh)',
       'Hướng dẫn cấu trúc trả lời tự luận ngắn gọn, đúng ý',
       'Phù hợp ôn nhóm 4 - 6 bạn cùng lớp trước kỳ kiểm tra'
     ],
@@ -224,17 +336,17 @@ export const DEMO_TUTORS = [
     name: 'Võ Thành Đạt',
     year: 'Sinh viên năm 3 UFM',
     major: 'Kinh doanh quốc tế',
-    specialization: 'Xuất nhập khẩu - Logistics',
-    subjects: ['Kinh tế vĩ mô', 'Kinh tế vi mô', 'Thanh toán quốc tế'],
+    specialization: 'Logistics và Quản trị chuỗi cung ứng toàn cầu',
+    subjects: ['Kinh tế học vĩ mô', 'Kinh tế học vi mô', 'Kinh tế quốc tế'],
     verifiedScores: {
-      'Kinh tế vĩ mô': 8.8,
-      'Kinh tế vi mô': 9.0,
-      'Thanh toán quốc tế': 8.7
+      'Kinh tế học vĩ mô': 8.8,
+      'Kinh tế học vi mô': 9.0,
+      'Kinh tế quốc tế': 8.7
     },
     gpa: 3.45,
     tier: 'Bậc Nổi bật',
     commission: 12,
-    campus: 'Cơ sở Long Trường',
+    campus: 'Cơ sở Long Trường (306 Võ Văn Hát)',
     offlineSpot: 'Khu tự học cơ sở Long Trường',
     formats: ['Ôn nhóm nhỏ (tối đa 8 người)', 'Kèm 1-1'],
     modes: ['Online', 'Offline'],
@@ -246,9 +358,9 @@ export const DEMO_TUTORS = [
     rating: 4.7,
     reviewCount: 9,
     sessionsCompleted: 16,
-    bio: 'Vẽ đồ thị cung cầu, chính sách tài khóa - tiền tệ trực quan dễ nhớ; luyện xử lý tình huống Incoterms và L/C trong Thanh toán quốc tế.',
+    bio: 'Vẽ đồ thị cung cầu, chính sách tài khóa - tiền tệ trực quan dễ nhớ; luyện xử lý tình huống thương mại và tỷ giá trong Kinh tế quốc tế.',
     highlights: [
-      'Điểm 9,0 Kinh tế vi mô & 8,8 Kinh tế vĩ mô (đã xác minh)',
+      'Điểm 9,0 Kinh tế học vi mô & 8,8 Kinh tế học vĩ mô (đã xác minh)',
       'Tập trung giải thích bản chất thay vì học thuộc công thức',
       'Sẵn sàng giải đáp ngắn qua khung chat trước buổi học'
     ],
@@ -260,18 +372,18 @@ export const DEMO_TUTORS = [
     id: 'tutor-6',
     name: 'Đỗ Mai Phương',
     year: 'Sinh viên năm 4 UFM',
-    major: 'Luật kinh tế',
-    specialization: 'Pháp luật doanh nghiệp',
-    subjects: ['Pháp luật đại cương', 'Luật kinh doanh', 'Luật thương mại'],
+    major: 'Luật Kinh tế',
+    specialization: 'Luật đầu tư và kinh doanh',
+    subjects: ['Pháp luật đại cương', 'Luật kinh doanh', 'Triết học Mác - Lênin'],
     verifiedScores: {
       'Pháp luật đại cương': 9.1,
       'Luật kinh doanh': 8.9,
-      'Luật thương mại': 8.6
+      'Triết học Mác - Lênin': 8.8
     },
     gpa: 3.55,
     tier: 'Bậc Nổi bật',
     commission: 12,
-    campus: 'Cơ sở Nguyễn Kiệm',
+    campus: 'Trụ sở chính Nguyễn Kiệm (778 Nguyễn Kiệm)',
     offlineSpot: 'Online qua Google Meet / Zoom',
     formats: ['Ôn nhóm nhỏ (tối đa 8 người)', 'Kèm 1-2', 'Kèm 1-1'],
     modes: ['Online'],
@@ -298,17 +410,17 @@ export const DEMO_TUTORS = [
     name: 'Huỳnh Đức Anh',
     year: 'Sinh viên năm 2 UFM',
     major: 'Hệ thống thông tin quản lý',
-    specialization: 'Phân tích dữ liệu kinh doanh',
-    subjects: ['Tin học ứng dụng', 'Cơ sở dữ liệu', 'Xác suất thống kê'],
+    specialization: 'Tin học quản lý',
+    subjects: ['Năng lực số / Tin học ứng dụng', 'Phân tích dữ liệu kinh doanh', 'Nền tảng lập trình Python'],
     verifiedScores: {
-      'Tin học ứng dụng': 9.4,
-      'Cơ sở dữ liệu': 8.8,
-      'Xác suất thống kê': 8.5
+      'Năng lực số / Tin học ứng dụng': 9.4,
+      'Phân tích dữ liệu kinh doanh': 8.8,
+      'Nền tảng lập trình Python': 9.0
     },
     gpa: 3.36,
     tier: 'Bậc Chuẩn',
     commission: 15,
-    campus: 'Cơ sở Tân Thuận',
+    campus: 'Cơ sở Tân Thuận (27 Tân Mỹ)',
     offlineSpot: 'Khu tự học cơ sở Tân Thuận',
     formats: ['Kèm 1-2', 'Kèm 1-1'],
     modes: ['Online', 'Offline'],
@@ -320,9 +432,9 @@ export const DEMO_TUTORS = [
     rating: 4.6,
     reviewCount: 7,
     sessionsCompleted: 12,
-    bio: 'Cùng khóa nắm rất rõ các lỗi sinh viên mới hay vướng khi thực hành Excel nâng cao, truy vấn SQL và thiết kế sơ đồ ERD.',
+    bio: 'Cùng khóa nắm rất rõ các lỗi sinh viên mới hay vướng khi thực hành Excel nâng cao, xử lý bảng dữ liệu và bài tập lập trình Python cơ bản.',
     highlights: [
-      'Điểm 9,4 Tin học ứng dụng (đã xác minh)',
+      'Điểm 9,4 Năng lực số / Tin học ứng dụng (đã xác minh)',
       'Thực hành trực tiếp trên máy trong suốt buổi kèm',
       'Phong cách trao đổi ngang hàng, thoải mái hỏi lại'
     ],
@@ -335,17 +447,17 @@ export const DEMO_TUTORS = [
     name: 'Bùi Thanh Trúc',
     year: 'Sinh viên năm 4 UFM',
     major: 'Ngôn ngữ Anh',
-    specialization: 'Tiếng Anh thương mại',
-    subjects: ['Tiếng Anh chuyên ngành kinh tế', 'Tiếng Anh đại cương', 'Quản trị học'],
+    specialization: 'Tiếng Anh kinh doanh',
+    subjects: ['Tiếng Anh trong kinh doanh', 'Tiếng Anh trong kinh doanh nâng cao', 'Quản trị học'],
     verifiedScores: {
-      'Tiếng Anh chuyên ngành kinh tế': 9.2,
-      'Tiếng Anh đại cương': 9.3,
+      'Tiếng Anh trong kinh doanh': 9.2,
+      'Tiếng Anh trong kinh doanh nâng cao': 9.3,
       'Quản trị học': 8.6
     },
     gpa: 3.64,
     tier: 'Bậc Chuyên sâu',
     commission: 8,
-    campus: 'Cơ sở khác',
+    campus: 'Cơ sở Nguyễn Trọng Tuyển (306 & 343/4)',
     offlineSpot: 'Online qua Google Meet / Zoom',
     formats: ['Ôn nhóm nhỏ (tối đa 8 người)', 'Kèm 1-2', 'Kèm 1-1'],
     modes: ['Online'],
@@ -359,7 +471,7 @@ export const DEMO_TUTORS = [
     sessionsCompleted: 29,
     bio: 'Hệ thống từ vựng kinh tế - tài chính, chiến thuật đọc hiểu học thuật và cấu trúc viết email/báo cáo thương mại cho các môn tiếng Anh UFM.',
     highlights: [
-      'Điểm 9,2 Tiếng Anh chuyên ngành kinh tế (đã xác minh)',
+      'Điểm 9,3 Tiếng Anh trong kinh doanh nâng cao (đã xác minh)',
       'Chữa trực tiếp kỹ năng đọc nhanh và viết câu chuẩn ngữ pháp',
       'Lịch học Online linh hoạt cả trong tuần và cuối tuần'
     ],
@@ -378,7 +490,7 @@ export const SAMPLE_CALENDAR_SESSIONS = [
     format: 'Kèm 1-1',
     mode: 'Offline',
     location: 'Khu tự học cơ sở Tân Thuận',
-    campus: 'Cơ sở Tân Thuận',
+    campus: 'Cơ sở Tân Thuận (27 Tân Mỹ)',
     date: '2026-12-09',
     startTime: '18:30',
     endTime: '20:30',
@@ -387,13 +499,13 @@ export const SAMPLE_CALENDAR_SESSIONS = [
   },
   {
     id: 'sample-cal-2',
-    subject: 'Xác suất thống kê',
+    subject: 'Lý thuyết xác suất và thống kê ứng dụng',
     tutorName: 'Lê Hoàng Gia Bảo',
     studentName: 'Phạm Gia Huy',
     format: 'Ôn nhóm nhỏ (tối đa 8 người)',
     mode: 'Online',
     location: 'Google Meet (qua phòng học Kèm)',
-    campus: 'Cơ sở Long Trường',
+    campus: 'Cơ sở Long Trường (306 Võ Văn Hát)',
     date: '2026-12-11',
     startTime: '19:00',
     endTime: '21:00',
@@ -408,7 +520,7 @@ export const SAMPLE_CALENDAR_SESSIONS = [
     format: 'Kèm 1-2',
     mode: 'Offline',
     location: 'Khu tự học cơ sở Tân Thuận',
-    campus: 'Cơ sở Tân Thuận',
+    campus: 'Cơ sở Tân Thuận (27 Tân Mỹ)',
     date: '2026-12-14',
     startTime: '14:00',
     endTime: '16:00',
@@ -423,7 +535,7 @@ export const SAMPLE_TUTOR_STUDENTS = [
     name: 'Lê Minh Thư',
     email: 'minhthu.ufm@demo.vn',
     subject: 'Tài chính doanh nghiệp',
-    campus: 'Cơ sở Tân Thuận',
+    campus: 'Cơ sở Tân Thuận (27 Tân Mỹ)',
     format: 'Kèm 1-1',
     mode: 'Offline',
     sessionsDone: 3,
@@ -434,8 +546,8 @@ export const SAMPLE_TUTOR_STUDENTS = [
     id: 'stu-2',
     name: 'Phạm Gia Huy',
     email: 'giahuy.ufm@demo.vn',
-    subject: 'Xác suất thống kê',
-    campus: 'Cơ sở Long Trường',
+    subject: 'Lý thuyết xác suất và thống kê ứng dụng',
+    campus: 'Cơ sở Long Trường (306 Võ Văn Hát)',
     format: 'Ôn nhóm nhỏ (tối đa 8 người)',
     mode: 'Online',
     sessionsDone: 2,
@@ -447,7 +559,7 @@ export const SAMPLE_TUTOR_STUDENTS = [
     name: 'Nguyễn Khánh Linh',
     email: 'khanhlinh.ufm@demo.vn',
     subject: 'Nguyên lý kế toán',
-    campus: 'Cơ sở Tân Thuận',
+    campus: 'Cơ sở Tân Thuận (27 Tân Mỹ)',
     format: 'Kèm 1-2',
     mode: 'Offline',
     sessionsDone: 4,
@@ -458,8 +570,8 @@ export const SAMPLE_TUTOR_STUDENTS = [
     id: 'stu-4',
     name: 'Trần Quốc Bảo',
     email: 'quocbao.ufm@demo.vn',
-    subject: 'Kinh tế vi mô',
-    campus: 'Cơ sở Nguyễn Kiệm',
+    subject: 'Kinh tế học vi mô',
+    campus: 'Trụ sở chính Nguyễn Kiệm (778 Nguyễn Kiệm)',
     format: 'Kèm 1-1',
     mode: 'Online',
     sessionsDone: 1,

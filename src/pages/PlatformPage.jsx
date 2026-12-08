@@ -27,7 +27,8 @@ import {
   MODES,
   SAMPLE_CALENDAR_SESSIONS,
   SAMPLE_TUTOR_STUDENTS,
-  SPECIALIZATIONS
+  SPECIALIZATIONS,
+  UFM_SUBJECT_GROUPS
 } from '../data/mockData';
 import { supabase } from '../lib/supabase';
 import ScheduleCalendar from '../components/ScheduleCalendar';
@@ -149,11 +150,11 @@ export default function PlatformPage({ user, navigate, initialTab = '' }) {
   const [verifyForm, setVerifyForm] = useState({
     subject: 'Tài chính doanh nghiệp',
     major: 'Tài chính - Ngân hàng',
-    campus: 'Cơ sở Tân Thuận',
+    campus: CAMPUSES[0],
     courseScore: '9.0',
     gpa: '3.60',
     proposedFee: '150000',
-    proofNote: 'Ảnh chụp bảng điểm học phần trên cổng sinh viên UFM'
+    proofNote: 'Ảnh chụp bảng điểm học phần trên cổng sinh viên UIS UFM'
   });
 
   // Cai dat khung gia & lich ranh cua Nguoi huong dan
@@ -194,13 +195,6 @@ export default function PlatformPage({ user, navigate, initialTab = '' }) {
       active = false;
     };
   }, [user.id]);
-
-  // Danh sach tat ca mon hoc duy nhat
-  const allSubjects = useMemo(() => {
-    const set = new Set();
-    DEMO_TUTORS.forEach((t) => t.subjects.forEach((s) => set.add(s)));
-    return Array.from(set).sort();
-  }, []);
 
   // Danh sach chuyen nganh theo nganh da chon
   const availableSpecs = useMemo(() => {
@@ -636,13 +630,17 @@ export default function PlatformPage({ user, navigate, initialTab = '' }) {
             <div className="kem-filter-bar">
               <div className="kem-filter-row-primary">
                 <label className="kem-filter-cell">
-                  <span>Môn học</span>
+                  <span>Học phần</span>
                   <select value={filterSubject} onChange={(e) => setFilterSubject(e.target.value)}>
-                    <option value="">Tất cả môn học</option>
-                    {allSubjects.map((s) => (
-                      <option key={s} value={s}>
-                        {s}
-                      </option>
+                    <option value="">Tất cả học phần UFM</option>
+                    {UFM_SUBJECT_GROUPS.map((grp) => (
+                      <optgroup key={grp.group} label={grp.group}>
+                        {grp.subjects.map((s) => (
+                          <option key={s} value={s}>
+                            {s}
+                          </option>
+                        ))}
+                      </optgroup>
                     ))}
                   </select>
                 </label>
@@ -1180,12 +1178,20 @@ export default function PlatformPage({ user, navigate, initialTab = '' }) {
               <form className="kem-simple-form" onSubmit={handleSubmitVerification}>
                 <label className="kem-field">
                   <span>Học phần muốn hướng dẫn</span>
-                  <input
-                    type="text"
-                    required
+                  <select
                     value={verifyForm.subject}
                     onChange={(e) => setVerifyForm({ ...verifyForm, subject: e.target.value })}
-                  />
+                  >
+                    {UFM_SUBJECT_GROUPS.map((grp) => (
+                      <optgroup key={grp.group} label={grp.group}>
+                        {grp.subjects.map((sub) => (
+                          <option key={sub} value={sub}>
+                            {sub}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ))}
+                  </select>
                 </label>
 
                 <div className="kem-form-2col">
