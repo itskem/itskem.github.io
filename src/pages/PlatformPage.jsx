@@ -23,6 +23,8 @@ import {
   COMMISSION_TIERS,
   DEMO_TUTORS,
   FORMATS,
+  FORMAT_FEES,
+  getTierByScore,
   MAJORS,
   MODES,
   SAMPLE_CALENDAR_SESSIONS,
@@ -153,16 +155,11 @@ export default function PlatformPage({ user, navigate, initialTab = '' }) {
     major: 'Tài chính - Ngân hàng',
     campus: CAMPUSES[0],
     courseScore: '9.0',
-    gpa: '3.60',
-    proposedFee: '150000',
     proofNote: 'Ảnh chụp bảng điểm học phần trên cổng sinh viên UIS UFM'
   });
 
-  // Cai dat khung gia & lich ranh cua Nguoi huong dan
+  // Cai dat lich ranh cua Nguoi huong dan (hoc phi theo muc chung cua nen tang)
   const [tutorSettings, setTutorSettings] = useState({
-    feeGroup: 50000,
-    feePair: 100000,
-    feeOne: 150000,
     slots: 'Thứ 3 (18:30 - 20:30), Thứ 5 (18:30 - 20:30), Thứ 7 (09:00 - 11:00)'
   });
 
@@ -234,9 +231,6 @@ export default function PlatformPage({ user, navigate, initialTab = '' }) {
       return true;
     });
 
-    if (sortBy === 'price-asc') {
-      return [...list].sort((a, b) => a.fees['Kèm 1-1'] - b.fees['Kèm 1-1']);
-    }
     if (sortBy === 'sessions') {
       return [...list].sort((a, b) => b.sessionsCompleted - a.sessionsCompleted);
     }
@@ -303,7 +297,9 @@ export default function PlatformPage({ user, navigate, initialTab = '' }) {
     e.preventDefault();
     if (!bookingTutor || !supabase) return;
 
-    const price = bookingTutor.fees[bookingForm.format] || 150000;
+    const price = FORMAT_FEES[bookingForm.format] || FORMAT_FEES['Kèm 1-1'];
+    // Hoa hong tinh theo bac diem cua hoc phan duoc dat (17%, 14% hoac 10%)
+    const subjectTier = getTierByScore(bookingTutor.verifiedScores[bookingForm.subject]);
     const payload = {
       student_id: user.id,
       student_name: user.full_name,
@@ -317,7 +313,7 @@ export default function PlatformPage({ user, navigate, initialTab = '' }) {
       start_time: bookingForm.startTime,
       end_time: bookingForm.endTime,
       price,
-      commission_rate: bookingTutor.commission,
+      commission_rate: subjectTier ? subjectTier.commission : bookingTutor.commission,
       status: 'escrow_held',
       note: bookingForm.note
     };
@@ -430,8 +426,8 @@ export default function PlatformPage({ user, navigate, initialTab = '' }) {
         major: verifyForm.major,
         campus: verifyForm.campus,
         course_score: parseFloat(verifyForm.courseScore) || 8.5,
-        gpa: parseFloat(verifyForm.gpa) || 3.4,
-        proposed_fee_11: parseInt(verifyForm.proposedFee, 10) || 150000,
+        gpa: null,
+        proposed_fee_11: FORMAT_FEES['Kèm 1-1'],
         proof_note: verifyForm.proofNote,
         status: 'pending'
       })
@@ -670,7 +666,7 @@ export default function PlatformPage({ user, navigate, initialTab = '' }) {
               <Info size={18} weight="duotone" />
               <span>
                 <strong>Dữ liệu minh họa:</strong> Danh sách hồ sơ người hướng dẫn, điểm số, đánh
-                giá và khung giá dưới đây là dữ liệu minh họa phục vụ trải nghiệm nền tảng.
+                giá dưới đây là dữ liệu minh họa. Học phí là mức chung của nền tảng.
               </span>
             </div>
 
@@ -780,7 +776,6 @@ export default function PlatformPage({ user, navigate, initialTab = '' }) {
                     onChange={(e) => setSortBy(e.target.value)}
                   >
                     <option value="rating">Sắp xếp: Đánh giá cao nhất</option>
-                    <option value="price-asc">Sắp xếp: Học phí thấp đến cao</option>
                     <option value="sessions">Sắp xếp: Nhiều buổi nhất</option>
                   </select>
                 </div>
@@ -848,7 +843,6 @@ export default function PlatformPage({ user, navigate, initialTab = '' }) {
                           <span className="kem-badge-tier">
                             <Medal size={13} weight="duotone" /> {t.tier}
                           </span>
-                          <span className="kem-badge-gpa">GPA {t.gpa.toFixed(2)}</span>
                           <span className="kem-badge-rating">
                             <Star size={13} weight="fill" /> {t.rating.toFixed(1)} ({t.reviewCount})
                           </span>
@@ -858,7 +852,7 @@ export default function PlatformPage({ user, navigate, initialTab = '' }) {
                       <div className="kem-tutor-price-box">
                         <span>Từ</span>
                         <strong>{t.fees['Ôn nhóm nhỏ (tối đa 8 người)'].toLocaleString('vi-VN')} đ</strong>
-                        <small>Mức giá minh họa</small>
+                        <small>đ/người/buổi ôn nhóm</small>
                       </div>
                     </div>
 
@@ -1026,10 +1020,10 @@ export default function PlatformPage({ user, navigate, initialTab = '' }) {
           <section className="kem-tutor-dash-grid">
             <div className="kem-panel-card">
               <h3>
-                <Medal size={20} weight="duotone" color="#1E3A8A" /> Cơ chế bậc & hoa hồng minh họa
+                <Medal size={20} weight="duotone" color="#1E3A8A" /> Cơ chế bậc & hoa hồng
               </h3>
               <p className="kem-panel-sub">
-                Điểm học phần và GPA càng cao, tỷ lệ hoa hồng nền tảng giữ lại càng thấp.
+                Bậc tính theo điểm học phần bạn hướng dẫn. Điểm càng cao, hoa hồng nền tảng giữ lại càng thấp. Dưới 7,00 điểm chưa đủ điều kiện hướng dẫn.
               </p>
 
               <div className="kem-tier-list">
@@ -1049,48 +1043,28 @@ export default function PlatformPage({ user, navigate, initialTab = '' }) {
             </div>
 
             <div className="kem-panel-card">
-              <h3>Cài đặt khung học phí & lịch rảnh (Minh họa)</h3>
+              <h3>Học phí & lịch rảnh (Minh họa)</h3>
               <form
                 className="kem-simple-form"
                 onSubmit={(e) => {
                   e.preventDefault();
-                  showToast('Đã lưu khung học phí và lịch rảnh dự kiến.');
+                  showToast('Đã lưu lịch rảnh dự kiến.');
                 }}
               >
-                <div className="kem-form-3col">
-                  <label className="kem-field">
-                    <span>Ôn nhóm (đ/buổi)</span>
-                    <input
-                      type="number"
-                      step={5000}
-                      value={tutorSettings.feeGroup}
-                      onChange={(e) =>
-                        setTutorSettings({ ...tutorSettings, feeGroup: Number(e.target.value) })
-                      }
-                    />
-                  </label>
-                  <label className="kem-field">
-                    <span>Kèm 1-2 (đ/buổi)</span>
-                    <input
-                      type="number"
-                      step={5000}
-                      value={tutorSettings.feePair}
-                      onChange={(e) =>
-                        setTutorSettings({ ...tutorSettings, feePair: Number(e.target.value) })
-                      }
-                    />
-                  </label>
-                  <label className="kem-field">
-                    <span>Kèm 1-1 (đ/buổi)</span>
-                    <input
-                      type="number"
-                      step={5000}
-                      value={tutorSettings.feeOne}
-                      onChange={(e) =>
-                        setTutorSettings({ ...tutorSettings, feeOne: Number(e.target.value) })
-                      }
-                    />
-                  </label>
+                <div className="kem-tier-list">
+                  {FORMATS.map((f) => (
+                    <div key={f.id} className="kem-tier-row">
+                      <div>
+                        <strong>{f.label}</strong>
+                        <span>Học phí chung của nền tảng</span>
+                      </div>
+                      <div className="kem-tier-nums">
+                        <strong>
+                          {f.defaultFee.toLocaleString('vi-VN')} {f.unit}
+                        </strong>
+                      </div>
+                    </div>
+                  ))}
                 </div>
 
                 <label className="kem-field">
@@ -1103,7 +1077,7 @@ export default function PlatformPage({ user, navigate, initialTab = '' }) {
                 </label>
 
                 <button type="submit" className="kem-btn kem-btn--navy">
-                  Lưu cài đặt lịch & học phí
+                  Lưu lịch rảnh
                 </button>
               </form>
             </div>
@@ -1284,28 +1258,11 @@ export default function PlatformPage({ user, navigate, initialTab = '' }) {
                       value={verifyForm.courseScore}
                       onChange={(e) => setVerifyForm({ ...verifyForm, courseScore: e.target.value })}
                     />
-                  </label>
-                  <label className="kem-field">
-                    <span>GPA tích lũy (thang 4)</span>
-                    <input
-                      type="number"
-                      step="0.01"
-                      min="2"
-                      max="4"
-                      required
-                      value={verifyForm.gpa}
-                      onChange={(e) => setVerifyForm({ ...verifyForm, gpa: e.target.value })}
-                    />
-                  </label>
-                  <label className="kem-field">
-                    <span>Học phí 1-1 đề xuất (đ)</span>
-                    <input
-                      type="number"
-                      step="10000"
-                      required
-                      value={verifyForm.proposedFee}
-                      onChange={(e) => setVerifyForm({ ...verifyForm, proposedFee: e.target.value })}
-                    />
+                    <small>
+                      {getTierByScore(parseFloat(verifyForm.courseScore))
+                        ? `Bậc dự kiến: ${getTierByScore(parseFloat(verifyForm.courseScore)).tier}, nền tảng giữ ${getTierByScore(parseFloat(verifyForm.courseScore)).commission}%`
+                        : 'Cần từ 7,00 điểm trở lên để đăng ký hướng dẫn'}
+                    </small>
                   </label>
                 </div>
 
@@ -1335,7 +1292,7 @@ export default function PlatformPage({ user, navigate, initialTab = '' }) {
                       <div>
                         <strong>{a.subject}</strong>
                         <span>
-                          Điểm môn: {a.course_score} · GPA: {a.gpa} · {a.campus}
+                          Điểm môn: {a.course_score} · {a.campus}
                         </span>
                       </div>
                       <span className={`kem-booking-status kem-booking-status--${a.status}`}>
@@ -1374,7 +1331,7 @@ export default function PlatformPage({ user, navigate, initialTab = '' }) {
                           Môn: <strong>{a.subject}</strong> · Ngành: {a.major} · {a.campus}
                         </p>
                         <p>
-                          Điểm môn: <strong>{a.course_score}</strong> · GPA: <strong>{a.gpa}</strong>{' '}
+                          Điểm môn: <strong>{a.course_score}</strong>{' '}
                           · Minh chứng: {a.proof_note}
                         </p>
                       </div>
@@ -1633,14 +1590,15 @@ export default function PlatformPage({ user, navigate, initialTab = '' }) {
 
               <div className="kem-escrow-summary">
                 <div>
-                  <span>Học phí minh họa (tạm giữ qua nền tảng)</span>
+                  <span>Học phí (tạm giữ qua nền tảng)</span>
                   <strong>
-                    {(bookingTutor.fees[bookingForm.format] || 150000).toLocaleString('vi-VN')} đ
+                    {(FORMAT_FEES[bookingForm.format] || FORMAT_FEES['Kèm 1-1']).toLocaleString('vi-VN')}{' '}
+                    {FORMATS.find((f) => f.label === bookingForm.format)?.unit || 'đ/buổi'}
                   </strong>
                 </div>
                 <small>
-                  Thanh toán mô phỏng: học phí chỉ giải ngân cho người hướng dẫn khi buổi học hoàn
-                  thành đúng cam kết.
+                  Thanh toán mô phỏng: học phí chỉ chuyển cho người hướng dẫn khi buổi học hoàn
+                  tất và hết thời hạn tiếp nhận khiếu nại.
                 </small>
               </div>
 

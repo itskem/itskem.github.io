@@ -146,42 +146,55 @@ export const CAMPUSES = [
   'Cơ sở khác / Phân hiệu'
 ];
 
+// Muc hoc phi co dinh da chot sau khao sat dot 2 (khop bai tieu luan)
+export const FORMAT_FEES = {
+  'Ôn nhóm nhỏ (tối đa 8 người)': 40000,
+  'Kèm 1-2': 75000,
+  'Kèm 1-1': 130000
+};
+
 export const FORMATS = [
-  { id: 'group', label: 'Ôn nhóm nhỏ (tối đa 8 người)', defaultFee: 50000 },
-  { id: 'pair', label: 'Kèm 1-2', defaultFee: 100000 },
-  { id: 'one', label: 'Kèm 1-1', defaultFee: 150000 }
+  { id: 'group', label: 'Ôn nhóm nhỏ (tối đa 8 người)', defaultFee: 40000, unit: 'đ/người/buổi' },
+  { id: 'pair', label: 'Kèm 1-2', defaultFee: 75000, unit: 'đ/người/buổi' },
+  { id: 'one', label: 'Kèm 1-1', defaultFee: 130000, unit: 'đ/buổi' }
 ];
 
 export const MODES = ['Online', 'Offline', 'Cả hai'];
 
+// Bac hoa hong theo diem hoc phan dang ky huong dan (khong dung GPA)
 export const COMMISSION_TIERS = [
   {
-    tier: 'Bậc Chuẩn',
+    tier: 'Bậc 1',
+    minCourseScore: 7.0,
+    commission: 17,
+    tutorKeep: 83,
+    description: 'Điểm học phần từ 7,00 đến 7,99'
+  },
+  {
+    tier: 'Bậc 2',
     minCourseScore: 8.0,
-    minGpa: 3.0,
-    commission: 15,
-    tutorKeep: 85,
-    description: 'Điểm học phần từ 8,0 và GPA từ 3,0'
+    commission: 14,
+    tutorKeep: 86,
+    description: 'Điểm học phần từ 8,00 đến 8,99'
   },
   {
-    tier: 'Bậc Nổi bật',
-    minCourseScore: 8.5,
-    minGpa: 3.4,
-    commission: 12,
-    tutorKeep: 88,
-    description: 'Điểm học phần từ 8,5 và GPA từ 3,4'
-  },
-  {
-    tier: 'Bậc Chuyên sâu',
+    tier: 'Bậc 3',
     minCourseScore: 9.0,
-    minGpa: 3.6,
-    commission: 8,
-    tutorKeep: 92,
-    description: 'Điểm học phần từ 9,0 và GPA từ 3,6'
+    commission: 10,
+    tutorKeep: 90,
+    description: 'Điểm học phần từ 9,00 trở lên'
   }
 ];
 
-export const DEMO_TUTORS = [
+// Tra ve bac theo diem hoc phan; duoi 7,00 khong du dieu kien huong dan
+export const getTierByScore = (score) => {
+  if (score >= 9.0) return COMMISSION_TIERS[2];
+  if (score >= 8.0) return COMMISSION_TIERS[1];
+  if (score >= 7.0) return COMMISSION_TIERS[0];
+  return null;
+};
+
+const RAW_TUTORS = [
   {
     id: 'tutor-1',
     name: 'Nguyễn Minh Khang',
@@ -194,17 +207,14 @@ export const DEMO_TUTORS = [
       'Tài chính - Tiền tệ': 9.1,
       'Kinh tế học vi mô': 8.9
     },
-    gpa: 3.74,
-    tier: 'Bậc Chuyên sâu',
-    commission: 8,
     campus: 'Cơ sở Tân Thuận (27 Tân Mỹ)',
     offlineSpot: 'Khu tự học cơ sở Tân Thuận',
     formats: ['Ôn nhóm nhỏ (tối đa 8 người)', 'Kèm 1-2', 'Kèm 1-1'],
     modes: ['Online', 'Offline'],
     fees: {
-      'Ôn nhóm nhỏ (tối đa 8 người)': 50000,
-      'Kèm 1-2': 100000,
-      'Kèm 1-1': 150000
+      'Ôn nhóm nhỏ (tối đa 8 người)': 40000,
+      'Kèm 1-2': 75000,
+      'Kèm 1-1': 130000
     },
     rating: 4.9,
     reviewCount: 18,
@@ -231,17 +241,14 @@ export const DEMO_TUTORS = [
       'Kế toán tài chính': 9.0,
       Thuế: 8.8
     },
-    gpa: 3.68,
-    tier: 'Bậc Chuyên sâu',
-    commission: 8,
     campus: 'Cơ sở Tân Thuận (27 Tân Mỹ)',
     offlineSpot: 'Khu tự học cơ sở Tân Thuận',
     formats: ['Ôn nhóm nhỏ (tối đa 8 người)', 'Kèm 1-2', 'Kèm 1-1'],
     modes: ['Online', 'Offline'],
     fees: {
-      'Ôn nhóm nhỏ (tối đa 8 người)': 45000,
-      'Kèm 1-2': 95000,
-      'Kèm 1-1': 145000
+      'Ôn nhóm nhỏ (tối đa 8 người)': 40000,
+      'Kèm 1-2': 75000,
+      'Kèm 1-1': 130000
     },
     rating: 5.0,
     reviewCount: 14,
@@ -268,17 +275,14 @@ export const DEMO_TUTORS = [
       'Toán kinh tế': 9.2,
       'Kinh tế lượng': 8.9
     },
-    gpa: 3.62,
-    tier: 'Bậc Chuyên sâu',
-    commission: 8,
     campus: 'Cơ sở Long Trường (306 Võ Văn Hát)',
     offlineSpot: 'Khu tự học cơ sở Long Trường',
     formats: ['Ôn nhóm nhỏ (tối đa 8 người)', 'Kèm 1-2', 'Kèm 1-1'],
     modes: ['Online', 'Offline'],
     fees: {
-      'Ôn nhóm nhỏ (tối đa 8 người)': 50000,
-      'Kèm 1-2': 100000,
-      'Kèm 1-1': 155000
+      'Ôn nhóm nhỏ (tối đa 8 người)': 40000,
+      'Kèm 1-2': 75000,
+      'Kèm 1-1': 130000
     },
     rating: 4.8,
     reviewCount: 21,
@@ -306,17 +310,14 @@ export const DEMO_TUTORS = [
       'Nghiên cứu marketing': 8.9,
       'Quản trị thương hiệu': 9.1
     },
-    gpa: 3.51,
-    tier: 'Bậc Nổi bật',
-    commission: 12,
     campus: 'Cơ sở Tân Thuận (27 Tân Mỹ)',
     offlineSpot: 'Khu tự học cơ sở Tân Thuận',
     formats: ['Ôn nhóm nhỏ (tối đa 8 người)', 'Kèm 1-2'],
     modes: ['Online', 'Offline'],
     fees: {
-      'Ôn nhóm nhỏ (tối đa 8 người)': 45000,
-      'Kèm 1-2': 95000,
-      'Kèm 1-1': 140000
+      'Ôn nhóm nhỏ (tối đa 8 người)': 40000,
+      'Kèm 1-2': 75000,
+      'Kèm 1-1': 130000
     },
     rating: 4.9,
     reviewCount: 11,
@@ -343,17 +344,14 @@ export const DEMO_TUTORS = [
       'Kinh tế học vi mô': 9.0,
       'Kinh tế quốc tế': 8.7
     },
-    gpa: 3.45,
-    tier: 'Bậc Nổi bật',
-    commission: 12,
     campus: 'Cơ sở Long Trường (306 Võ Văn Hát)',
     offlineSpot: 'Khu tự học cơ sở Long Trường',
     formats: ['Ôn nhóm nhỏ (tối đa 8 người)', 'Kèm 1-1'],
     modes: ['Online', 'Offline'],
     fees: {
-      'Ôn nhóm nhỏ (tối đa 8 người)': 50000,
-      'Kèm 1-2': 100000,
-      'Kèm 1-1': 145000
+      'Ôn nhóm nhỏ (tối đa 8 người)': 40000,
+      'Kèm 1-2': 75000,
+      'Kèm 1-1': 130000
     },
     rating: 4.7,
     reviewCount: 9,
@@ -380,17 +378,14 @@ export const DEMO_TUTORS = [
       'Luật kinh doanh': 8.9,
       'Triết học Mác - Lênin': 8.8
     },
-    gpa: 3.55,
-    tier: 'Bậc Nổi bật',
-    commission: 12,
     campus: 'Trụ sở chính Nguyễn Kiệm (778 Nguyễn Kiệm)',
     offlineSpot: 'Online qua Google Meet / Zoom',
     formats: ['Ôn nhóm nhỏ (tối đa 8 người)', 'Kèm 1-2', 'Kèm 1-1'],
     modes: ['Online'],
     fees: {
-      'Ôn nhóm nhỏ (tối đa 8 người)': 45000,
-      'Kèm 1-2': 90000,
-      'Kèm 1-1': 135000
+      'Ôn nhóm nhỏ (tối đa 8 người)': 40000,
+      'Kèm 1-2': 75000,
+      'Kèm 1-1': 130000
     },
     rating: 4.8,
     reviewCount: 13,
@@ -417,16 +412,13 @@ export const DEMO_TUTORS = [
       'Phân tích dữ liệu kinh doanh': 8.8,
       'Nền tảng lập trình Python': 9.0
     },
-    gpa: 3.36,
-    tier: 'Bậc Chuẩn',
-    commission: 15,
     campus: 'Cơ sở Tân Thuận (27 Tân Mỹ)',
     offlineSpot: 'Khu tự học cơ sở Tân Thuận',
     formats: ['Kèm 1-2', 'Kèm 1-1'],
     modes: ['Online', 'Offline'],
     fees: {
-      'Ôn nhóm nhỏ (tối đa 8 người)': 45000,
-      'Kèm 1-2': 90000,
+      'Ôn nhóm nhỏ (tối đa 8 người)': 40000,
+      'Kèm 1-2': 75000,
       'Kèm 1-1': 130000
     },
     rating: 4.6,
@@ -454,17 +446,14 @@ export const DEMO_TUTORS = [
       'Tiếng Anh trong kinh doanh nâng cao': 9.3,
       'Quản trị học': 8.6
     },
-    gpa: 3.64,
-    tier: 'Bậc Chuyên sâu',
-    commission: 8,
     campus: 'Cơ sở Nguyễn Trọng Tuyển (306 & 343/4)',
     offlineSpot: 'Online qua Google Meet / Zoom',
     formats: ['Ôn nhóm nhỏ (tối đa 8 người)', 'Kèm 1-2', 'Kèm 1-1'],
     modes: ['Online'],
     fees: {
-      'Ôn nhóm nhỏ (tối đa 8 người)': 50000,
-      'Kèm 1-2': 100000,
-      'Kèm 1-1': 150000
+      'Ôn nhóm nhỏ (tối đa 8 người)': 40000,
+      'Kèm 1-2': 75000,
+      'Kèm 1-1': 130000
     },
     rating: 4.9,
     reviewCount: 16,
@@ -480,6 +469,12 @@ export const DEMO_TUTORS = [
     accent: '#2849A3'
   }
 ];
+
+// Hoc phi dung muc co dinh cua nen tang; bac va hoa hong tinh theo diem mon chinh
+export const DEMO_TUTORS = RAW_TUTORS.map((t) => {
+  const tier = getTierByScore(t.verifiedScores[t.subjects[0]]);
+  return { ...t, fees: { ...FORMAT_FEES }, tier: tier.tier, commission: tier.commission };
+});
 
 export const SAMPLE_CALENDAR_SESSIONS = [
   {
@@ -584,7 +579,7 @@ export const FAQ_ITEMS = [
   {
     question: 'Người hướng dẫn trên Kèm là ai và được xác minh bằng cách nào?',
     answer:
-      'Người hướng dẫn trên Kèm là các anh/chị khóa trên hoặc bạn cùng khóa đã học chính học phần đó và đạt điểm cao, không phải giảng viên. Trước khi được nhận lớp, người hướng dẫn phải gửi minh chứng kết quả học phần và GPA để hệ thống kiểm tra và gắn nhãn xác minh công khai trên hồ sơ.'
+      'Người hướng dẫn trên Kèm là các anh/chị khóa trên hoặc bạn cùng khóa đã học chính học phần đó và đạt từ 7,00 điểm trở lên, không phải giảng viên. Trước khi được nhận lớp, người hướng dẫn phải gửi minh chứng điểm học phần, qua phỏng vấn và được duyệt hồ sơ, sau đó được gắn nhãn xác minh công khai trên hồ sơ.'
   },
   {
     question: 'Kèm có sử dụng đề thi thật hay làm bài hộ không?',
@@ -599,7 +594,7 @@ export const FAQ_ITEMS = [
   {
     question: 'Cơ chế giữ học phí và hoàn tiền hoạt động như thế nào?',
     answer:
-      'Khi bạn đặt lịch và thanh toán qua Kèm, nền tảng sẽ tạm giữ khoản học phí đó thay vì chuyển ngay cho người hướng dẫn. Học phí chỉ được giải ngân sau khi buổi học diễn ra đúng cam kết. Nếu buổi học bị hủy đột xuất hoặc chất lượng không đúng mô tả, bạn có thể gửi yêu cầu hỗ trợ hoàn tiền ngay trong mục Quản lý buổi học.'
+      'Khi bạn đặt lịch và thanh toán qua Kèm, nền tảng sẽ tạm giữ khoản học phí đó thay vì chuyển ngay cho người hướng dẫn. Học phí chỉ được chuyển cho người hướng dẫn sau khi buổi học hoàn tất và hết thời hạn tiếp nhận khiếu nại. Nếu buổi học bị hủy đột xuất hoặc chất lượng không đúng mô tả, bạn có thể gửi yêu cầu hỗ trợ hoàn tiền ngay trong mục Quản lý buổi học.'
   },
   {
     question: 'Tôi cần làm gì nếu người hướng dẫn rủ học riêng ngoài nền tảng?',
@@ -609,6 +604,6 @@ export const FAQ_ITEMS = [
   {
     question: 'Điều kiện để đăng ký trở thành người hướng dẫn ở Kèm là gì?',
     answer:
-      'Chỉ cần bạn đã hoàn thành học phần muốn hướng dẫn với kết quả cao, có khả năng hệ thống kiến thức rõ ràng và tuân thủ nguyên tắc trung thực học thuật. Kèm áp dụng cơ chế bậc: điểm học phần, GPA và đánh giá sau buổi càng cao thì phần trăm học phí bạn nhận được càng cao (nền tảng giữ hoa hồng ít hơn).'
+      'Bạn cần đạt từ 7,00 điểm ở học phần muốn hướng dẫn, có khả năng hệ thống kiến thức rõ ràng và tuân thủ nguyên tắc trung thực học thuật. Học phí theo mức chung của nền tảng: ôn nhóm nhỏ 40.000 đ/người/buổi, kèm 1-2 75.000 đ/người/buổi, kèm 1-1 130.000 đ/buổi. Hoa hồng nền tảng giữ lại tính theo bậc điểm của học phần bạn hướng dẫn: 17% (7,00 - 7,99), 14% (8,00 - 8,99) và 10% (từ 9,00 trở lên).'
   }
 ];

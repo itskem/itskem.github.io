@@ -1496,6 +1496,12 @@ textarea:focus-visible {
   cursor: pointer;
 }
 
+.kem-tier-calc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .kem-tier-calc-box {
   padding: 16px 18px;
   border-radius: 14px;
@@ -3511,4 +3517,10 @@ textarea:focus-visible {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Ghi chu nho duoi o nhap (vi du: bac du kien theo diem hoc phan) */
+.kem-field small {
+  font-size: 0.8rem;
+  color: #64748B;
 }

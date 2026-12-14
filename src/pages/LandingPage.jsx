@@ -30,7 +30,7 @@ import {
   StudentAccentShader,
   TutorSectionShader
 } from '../components/KemShaders';
-import { FAQ_ITEMS } from '../data/mockData';
+import { FAQ_ITEMS, FORMATS, getTierByScore } from '../data/mockData';
 
 const TAGLINE_WORDS =
   'Một người đã đi qua chính môn học ấy, đạt điểm cao và hiểu rõ bạn đang vướng ở đâu. Kèm bắt đầu từ những lỗ hổng kiến thức nhỏ nhất, để mỗi mùa thi nhẹ nhàng hơn và rõ trọng tâm hơn.'.split(
@@ -60,8 +60,7 @@ export default function LandingPage({ user, navigate, onOpenLegal }) {
   const [revealedWordCount, setRevealedWordCount] = useState(0);
 
   // Thanh keo minh hoa co che bac cho Nguoi huong dan
-  const [simScore, setSimScore] = useState(8.8);
-  const [simGpa, setSimGpa] = useState(3.45);
+  const [simScore, setSimScore] = useState(8.5);
 
   const taglineRef = useRef(null);
 
@@ -138,20 +137,9 @@ export default function LandingPage({ user, navigate, onOpenLegal }) {
     };
   }, []);
 
-  // Tinh bac hoa hong minh hoa
-  const getTierInfo = (score, gpa) => {
-    if (score >= 9.0 && gpa >= 3.6) {
-      return { name: 'Bậc Chuyên sâu', commission: 8, keep: 92 };
-    }
-    if (score >= 8.5 && gpa >= 3.4) {
-      return { name: 'Bậc Nổi bật', commission: 12, keep: 88 };
-    }
-    return { name: 'Bậc Chuẩn', commission: 15, keep: 85 };
-  };
-
-  const simTier = getTierInfo(simScore, simGpa);
-  const sampleSessionFee = 150000;
-  const sampleTutorTake = Math.round((sampleSessionFee * simTier.keep) / 100);
+  // Tinh bac hoa hong minh hoa theo diem hoc phan (khop bai tieu luan)
+  const simTier = getTierByScore(simScore);
+  const tutorTakeFor = (fee) => Math.round((fee * simTier.tutorKeep) / 100);
 
   const handleJoinRole = (role) => {
     if (user) {
@@ -330,7 +318,7 @@ export default function LandingPage({ user, navigate, onOpenLegal }) {
                 <span>
                   <MapPin size={15} weight="duotone" /> Online hoặc khu tự học Tân Thuận & Long Trường
                 </span>
-                <span>Học phí minh bạch trong khung giá nền tảng</span>
+                <span>40.000 đ/người/buổi</span>
               </div>
             </article>
 
@@ -346,6 +334,7 @@ export default function LandingPage({ user, navigate, onOpenLegal }) {
               </p>
               <div className="kem-format-meta">
                 <span>Kiểm tra nhanh kiến thức đầu vào</span>
+                <span>75.000 đ/người/buổi</span>
               </div>
             </article>
 
@@ -361,6 +350,7 @@ export default function LandingPage({ user, navigate, onOpenLegal }) {
               </p>
               <div className="kem-format-meta">
                 <span>Lịch học linh hoạt 90 - 120 phút/buổi</span>
+                <span>130.000 đ/buổi</span>
               </div>
             </article>
           </div>
@@ -417,8 +407,8 @@ export default function LandingPage({ user, navigate, onOpenLegal }) {
                   <ShieldCheck size={28} weight="duotone" className="kem-safety-icon" />
                   <h4>Kèm xác minh</h4>
                   <p>
-                    Người hướng dẫn được kiểm tra kết quả học phần và điểm tích lũy trước khi nhận
-                    lớp, hiển thị minh bạch trên hồ sơ.
+                    Người hướng dẫn được kiểm tra điểm học phần, phỏng vấn và duyệt hồ sơ trước khi
+                    nhận lớp. Điểm đã xác minh hiển thị minh bạch trên hồ sơ.
                   </p>
                 </div>
 
@@ -426,8 +416,8 @@ export default function LandingPage({ user, navigate, onOpenLegal }) {
                   <Wallet size={28} weight="duotone" className="kem-safety-icon" />
                   <h4>Kèm đảm bảo</h4>
                   <p>
-                    Nền tảng tạm giữ học phí và hỗ trợ hoàn tiền nếu buổi học không diễn ra đúng
-                    nội dung, thời lượng đã cam kết.
+                    Nền tảng tạm giữ học phí đến khi buổi học hoàn tất và hết thời hạn khiếu nại, hỗ
+                    trợ hoàn tiền nếu buổi học không đúng nội dung, thời lượng đã cam kết.
                   </p>
                 </div>
 
@@ -470,15 +460,15 @@ export default function LandingPage({ user, navigate, onOpenLegal }) {
                 <li>
                   <CheckCircle size={22} weight="duotone" />
                   <div>
-                    <strong>Tự đặt học phí trong khung minh bạch</strong>
-                    <span>Chủ động chọn hình thức ôn nhóm, 1-2 hoặc 1-1 phù hợp với quỹ thời gian.</span>
+                    <strong>Học phí chung, minh bạch cho mọi người hướng dẫn</strong>
+                    <span>Chủ động chọn hình thức ôn nhóm, 1-2 hoặc 1-1 phù hợp với quỹ thời gian; học phí theo mức chung của nền tảng.</span>
                   </div>
                 </li>
                 <li>
                   <CheckCircle size={22} weight="duotone" />
                   <div>
                     <strong>Kèm quyền lợi với cơ chế bậc rõ ràng</strong>
-                    <span>Điểm học phần và GPA càng cao, phần trăm học phí bạn thực nhận càng cao.</span>
+                    <span>Điểm học phần bạn hướng dẫn càng cao, hoa hồng nền tảng giữ lại càng thấp: 17%, 14% hoặc 10%.</span>
                   </div>
                 </li>
                 <li>
@@ -496,7 +486,7 @@ export default function LandingPage({ user, navigate, onOpenLegal }) {
               <div className="kem-tier-sim-head">
                 <div className="kem-tier-badge">
                   <Medal size={18} weight="duotone" />
-                  <span>{simTier.name}</span>
+                  <span>{simTier.tier}</span>
                 </div>
                 <span className="kem-sim-note">Ví dụ minh họa cơ chế bậc</span>
               </div>
@@ -504,7 +494,7 @@ export default function LandingPage({ user, navigate, onOpenLegal }) {
               <div className="kem-tier-metric-row">
                 <div className="kem-tier-metric">
                   <span>Tỷ lệ bạn thực nhận</span>
-                  <strong>{simTier.keep}%</strong>
+                  <strong>{simTier.tutorKeep}%</strong>
                 </div>
                 <div className="kem-tier-metric kem-tier-metric--muted">
                   <span>Hoa hồng nền tảng giữ</span>
@@ -516,37 +506,30 @@ export default function LandingPage({ user, navigate, onOpenLegal }) {
                 <label className="kem-slider-field">
                   <div className="kem-slider-top">
                     <span>Điểm học phần bạn muốn hướng dẫn</span>
-                    <strong>{simScore.toFixed(1)} / 10</strong>
+                    <strong>{simScore.toFixed(2).replace('.', ',')} / 10</strong>
                   </div>
                   <input
                     type="range"
-                    min="8.0"
+                    min="7.0"
                     max="10.0"
-                    step="0.1"
+                    step="0.05"
                     value={simScore}
                     onChange={(e) => setSimScore(parseFloat(e.target.value))}
                   />
                 </label>
-
-                <label className="kem-slider-field">
-                  <div className="kem-slider-top">
-                    <span>Điểm trung bình tích lũy (GPA)</span>
-                    <strong>{simGpa.toFixed(2)} / 4,00</strong>
-                  </div>
-                  <input
-                    type="range"
-                    min="3.0"
-                    max="4.0"
-                    step="0.05"
-                    value={simGpa}
-                    onChange={(e) => setSimGpa(parseFloat(e.target.value))}
-                  />
-                </label>
               </div>
 
-              <div className="kem-tier-calc-box">
-                <span>Với một buổi kèm 1-1 minh họa 150.000 đ:</span>
-                <strong>Bạn nhận {sampleTutorTake.toLocaleString('vi-VN')} đ / buổi</strong>
+              <div className="kem-tier-calc-list">
+                {FORMATS.map((f) => (
+                  <div key={f.id} className="kem-tier-calc-box">
+                    <span>
+                      {f.label}: {f.defaultFee.toLocaleString('vi-VN')} {f.unit}
+                    </span>
+                    <strong>
+                      Bạn nhận {tutorTakeFor(f.defaultFee).toLocaleString('vi-VN')} {f.unit}
+                    </strong>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -597,8 +580,8 @@ export default function LandingPage({ user, navigate, onOpenLegal }) {
               </div>
               <h3>Đăng ký trở thành người hướng dẫn</h3>
               <p>
-                Xác minh kết quả học phần, mở lịch dạy linh hoạt và hưởng tỷ lệ học phí cao theo cơ
-                chế bậc của Kèm.
+                Xác minh kết quả học phần, mở lịch dạy linh hoạt và hưởng tỷ lệ học phí cao hơn khi
+                điểm học phần càng cao.
               </p>
             </button>
           </div>
